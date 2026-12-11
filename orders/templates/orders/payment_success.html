@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    {% if payment_confirmed %}
+        <h2>Дякуємо за оплату!</h2>
+        <p>Оплату підтверджено. Дякуємо за замовлення.</p>
+    {% else %}
+        <h2>Платіж обробляється</h2>
+        <p>Щойно Stripe підтвердить оплату, статус замовлення оновиться.</p>
+    {% endif %}
+
+    <a href="{% url 'orders:my_orders' %}" class="btn btn-primary">
+        Мої замовлення
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ object.title }}{% endblock %}
+
+{% block content %}
+<h1 class="my-4">Інформація про товар</h1>
+
+<div class="card">
+    <div class="card-header">
+        {{ object.title }}
+    </div>
+
+    <div class="card-body">
+        <p class="card-text">
+            <strong>Ціна:</strong> {{ object.price }} грн.
+        </p>
+
+        <p class="card-text">
+            {{ object.description|default:"Опис відсутній." }}
+        </p>
+
+        <p class="card-text">
+            <strong>Категорія:</strong> {{ object.category.name }}
+        </p>
+
+        {% if object.stock > 0 %}
+            <p class="text-success">Є в наявності</p>
+
+            <form method="post" action="{% url 'orders:cart_add' object.pk %}"
+                  class="d-flex align-items-end gap-2 flex-wrap">
+                {% csrf_token %}
+
+                <div>
+                    <label for="quantity" class="form-label">Кількість</label>
+                    <input id="quantity" type="number" name="quantity" value="1"
+                        min="1" required class="form-control" style="width: 110px;"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary"> Додати в кошик </button>
+            </form>
+        {% else %}
+            <p class="text-danger">Немає в наявності</p>
+        {% endif %}
+
+        <a href="{% url 'orders:cart' %}" class="btn btn-outline-primary mt-3">
+            Переглянути кошик
+        </a>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{% url 'catalog:book_delete' pk=object.pk %}"
+       class="btn btn-outline-danger">
+        Видалити товар
+    </a>
+
+    <a href="{% url 'catalog:book_list' %}"
+       class="btn btn-outline-secondary">
+        Назад до списку
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h1 class="mb-4">{{ category.name }}</h1>
+
+    <p>
+        <a href="{% url 'catalog:home' %}">Усі категорії</a>
+    </p>
+
+    {% if books %}
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Назва</th>
+                        <th>Автор</th>
+                        <th>Ціна</th>
+                        <th>Залишок</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in books %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'catalog:book_detail' book.pk %}">
+                                    {{ book.title }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{% url 'catalog:book_list' %}?author={{ book.author|urlencode }}">
+                                    {{ book.author }}
+                                </a>
+                            </td>
+                            <td>{{ book.price }}</td>
+                            <td>{{ book.stock }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>У цій категорії поки немає книг.</p>
+    {% endif %}
+</div>
+{% endblock %}

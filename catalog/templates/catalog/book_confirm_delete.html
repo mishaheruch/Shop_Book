@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Видалити книгу{% endblock %}
+
+{% block content %}
+<h1 class="my-4">Видалити книгу</h1>
+<p>Ви справді бажаєте видалити книгу <strong>{{ object.title }}</strong>?</p>
+{% include "form.html" with text="Підтвердити видалення" klass="danger" %}
+{% endblock %}

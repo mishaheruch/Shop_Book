@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Замовлення оформлено{% endblock %}
+
+{% block content %}
+<div class="my-4">
+    <div class="alert alert-success">
+        <h1 class="h3">Дякуємо за замовлення!</h1>
+        <p class="mb-0">
+            Ваше замовлення успішно оформлено.
+        </p>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            Інформація про замовлення
+        </div>
+
+        <div class="card-body">
+            <p>
+                <strong>Номер замовлення:</strong>
+                {{ order.order_number }}
+            </p>
+
+            <p>
+                <strong>Покупець:</strong>
+                {{ order.customer_name }}
+            </p>
+
+            <p>
+                <strong>Статус:</strong>
+                {{ order.get_status_display }}
+            </p>
+
+            <p>
+                <strong>Спосіб доставки:</strong>
+                {{ order.get_delivery_method_display }}
+            </p>
+
+            <p>
+                <strong>Спосіб оплати:</strong>
+                {{ order.get_payment_method_display }}
+            </p>
+
+            <hr>
+
+            <h2 class="h5">Товари в замовленні</h2>
+
+            <ul class="list-group mb-3">
+                {% for item in order.items.all %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>
+                            {{ item.product.title }} × {{ item.quantity }}
+                        </span>
+                        <span>{{ item.line_total }} грн.</span>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <p>
+                <strong>Кількість товарів:</strong>
+                {{ order.total_quantity }}
+            </p>
+
+            <h3 class="h5">
+                Загальна сума: {{ order.total_amount }} грн.
+            </h3>
+        </div>
+    </div>
+
+    <a href="{% url 'catalog:book_list' %}"
+       class="btn btn-primary">
+        Повернутися до каталогу
+    </a>
+</div>
+{% endblock %}
