@@ -262,7 +262,7 @@ def payment_success(request):
     if order and session_id and not payment_confirmed and settings.STRIPE_SECRET_KEY:
         try:
             stripe.api_key = settings.STRIPE_SECRET_KEY
-            session = stripe.checkout.Session.retrieve(session_id)
+            session = stripe.checkout.Session.retrieve(session_id).to_dict()
             metadata = session.get("metadata") or {}
             payment_confirmed = (
                 session.get("payment_status") == "paid"
