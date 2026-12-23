@@ -6,7 +6,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.http import HttpResponse, HttpResponseBadRequest, JsonResponse
+from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -22,6 +22,8 @@ from .models import (
 
 
 logger = logging.getLogger(__name__)
+
+RECENT_ORDERS_SESSION_KEY = "recent_orders"
 
 
 __all__ = (
@@ -156,6 +158,9 @@ def checkout(request):
 
                     order.recalculate_totals()
 
+                recent_orders = request.session.get(RECENT_ORDERS_SESSION_KEY, [])
+                request.session[RECENT_ORDERS_SESSION_KEY] = [*recent_orders, order.pk][-10:]
+
             except ValueError:
                 pass
 
@@ -193,8 +198,14 @@ def checkout(request):
 
 
 def order_success(request, order_id):
-    order = get_object_or_404(Order, pk=order_id, )
-    return render(request, "orders/order_success.html", {"order": order}, )
+    order = get_object_or_404(Order, pk=order_id)
+
+    is_owner = request.user.is_authenticated and order.user_id == request.user.pk
+    is_recent_guest_order = order.pk in request.session.get(RECENT_ORDERS_SESSION_KEY, [])
+    if not (is_owner or is_recent_guest_order):
+        raise Http404
+
+    return render(request, "orders/order_success.html", {"order": order})
 
 
 @login_required
