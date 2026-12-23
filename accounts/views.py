@@ -10,11 +10,14 @@ from .forms import RegisterForm
 
 
 class RegisterView(CreateView):
+    """Реєстрація покупця з автоматичним входом після успіху."""
+
     form_class = RegisterForm
     template_name = "accounts/register.html"
     success_url = reverse_lazy("catalog:home")
 
     def form_valid(self, form):
+        """Створює користувача, додає його до групи ``Customers`` і виконує вхід."""
         response = super().form_valid(form)
         customers, _created = Group.objects.get_or_create(name="Customers")
         self.object.groups.add(customers)
@@ -28,4 +31,6 @@ class RegisterView(CreateView):
 
 
 class AccountLoginView(LoginView):
+    """Вхід за логіном і паролем; після входу повертає на сторінку з ``next``."""
+
     template_name = "accounts/login.html"

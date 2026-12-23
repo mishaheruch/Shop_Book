@@ -700,6 +700,10 @@ msgstr "Quantity must be greater than zero."
 msgid "Товар додано до кошика."
 msgstr "Item added to cart."
 
+#: orders/views.py
+msgid "Товари, яких немає в наявності, прибрано з кошика."
+msgstr "Items that are out of stock were removed from your cart."
+
 #: orders/views.py:107
 msgid "Кошик порожній."
 msgstr "Your cart is empty."

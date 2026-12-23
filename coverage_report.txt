@@ -1,0 +1,50 @@
+COVERAGE REPORT
+
+1. Лише AI-тести моделей (вимога: >= 60%)
+   pytest catalog/tests/test_ai_models.py orders/tests/test_ai_models.py
+
+Name                            Stmts   Miss  Cover   Missing
+catalog/models.py                  30      4    87%   28, 31, 35, 47
+orders/models.py                   75      3    96%   118, 140, 159
+21 passed, 10 subtests passed in 0.26s
+
+
+2. Усі тести проєкту
+   pytest
+
+Name                            Stmts   Miss  Cover   Missing
+-------------------------------------------------------------
+accounts/__init__.py                0      0   100%
+accounts/admin.py                   9      0   100%
+accounts/apps.py                    6      0   100%
+accounts/forms.py                  16      0   100%
+accounts/models.py                  7      1    86%   10
+accounts/signals.py                15      1    93%   23
+accounts/urls.py                    5      0   100%
+accounts/views.py                  21      0   100%
+catalog/__init__.py                 1      0   100%
+catalog/admin.py                   11      0   100%
+catalog/apps.py                     5      0   100%
+catalog/forms.py                    9      0   100%
+catalog/handlers.py                 8      0   100%
+catalog/models.py                  30      0   100%
+catalog/urls.py                     4      0   100%
+catalog/views.py                   99      0   100%
+django_projecrs/__init__.py         0      0   100%
+django_projecrs/middleware.py      18      4    78%   19-27
+django_projecrs/settings.py        52      2    96%   252-253
+django_projecrs/urls.py            12      1    92%   23
+django_projecrs/views.py            7      0   100%
+orders/__init__.py                  0      0   100%
+orders/admin.py                    18      2    89%   23-24
+orders/apps.py                      5      0   100%
+orders/cart.py                     29      0   100%
+orders/forms.py                    11      0   100%
+orders/models.py                   75      0   100%
+orders/signals.py                  31      1    97%   36
+orders/urls.py                      5      0   100%
+orders/views.py                   247     14    94%   104-105, 128, 137-138, 141, 360-361, 389, 398, 465, 500-502
+-------------------------------------------------------------
+TOTAL                             756     26    97%
+Required test coverage of 70% reached. Total coverage: 96.56%
+152 passed, 12 subtests passed in 0.65s
