@@ -1,7 +1,9 @@
 {% extends "base.html" %}
-{% block title %}{% if object %}Редагування книги{% else %}Додавання книги{% endif %}{% endblock %}
+{% load i18n %}
+{% block title %}{% if object %}{% translate "Редагування книги" %}{% else %}{% translate "Додати книгу" %}{% endif %}{% endblock %}
 
 {% block content %}
-<h1 class="my-4">{% if object %}Редагування книги{% else %}Додати книгу{% endif %}</h1>
-{% include "form.html" with text="Зберегти" %}
+<h1 class="my-4">{% if object %}{% translate "Редагування книги" %}{% else %}{% translate "Додати книгу" %}{% endif %}</h1>
+{% translate "Зберегти" as save_text %}
+{% include "form.html" with text=save_text %}
 {% endblock %}

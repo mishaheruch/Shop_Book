@@ -1,20 +1,21 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Кошик{% endblock %}
+{% block title %}{% translate "Кошик" %}{% endblock %}
 
 {% block content %}
-<h1 class="my-4">Мій кошик</h1>
+<h1 class="my-4">{% translate "Мій кошик" %}</h1>
 
 {% if items %}
     <div class="table-responsive">
         <table class="table table-bordered table-hover align-middle">
             <thead class="table-light">
                 <tr>
-                    <th>Товар</th>
-                    <th>Ціна</th>
-                    <th>Кількість</th>
-                    <th>Сума</th>
-                    <th>Дії</th>
+                    <th>{% translate "Товар" %}</th>
+                    <th>{% translate "Ціна" %}</th>
+                    <th>{% translate "Кількість" %}</th>
+                    <th>{% translate "Сума" %}</th>
+                    <th>{% translate "Дії" %}</th>
                 </tr>
             </thead>
 
@@ -27,7 +28,7 @@
                             </a>
                         </td>
 
-                        <td>{{ item.product.price }} грн.</td>
+                        <td>{{ item.product.price }} {% translate "грн." %}</td>
 
                         <td>
                             <form method="post"
@@ -43,17 +44,17 @@
                                     required
                                     class="form-control"
                                     style="width: 90px;"
-                                    aria-label="Кількість товару"
+                                    aria-label="{% translate 'Кількість товару' %}"
                                 >
 
                                 <button type="submit"
                                         class="btn btn-outline-primary btn-sm">
-                                    Оновити
+                                    {% translate "Оновити" %}
                                 </button>
                             </form>
                         </td>
 
-                        <td>{{ item.line_total }} грн.</td>
+                        <td>{{ item.line_total }} {% translate "грн." %}</td>
 
                         <td>
                             <form method="post"
@@ -63,7 +64,7 @@
 
                                 <button type="submit"
                                         class="btn btn-outline-danger btn-sm">
-                                    Видалити
+                                    {% translate "Видалити" %}
                                 </button>
                             </form>
                         </td>
@@ -73,8 +74,8 @@
 
             <tfoot>
                 <tr>
-                    <th colspan="3" class="text-end">Разом:</th>
-                    <th colspan="2">{{ total }} грн.</th>
+                    <th colspan="3" class="text-end">{% translate "Разом:" %}</th>
+                    <th colspan="2">{{ total }} {% translate "грн." %}</th>
                 </tr>
             </tfoot>
         </table>
@@ -83,22 +84,22 @@
     <div class="d-flex gap-2 flex-wrap">
         <a href="{% url 'catalog:book_list' %}"
            class="btn btn-outline-secondary">
-            Продовжити покупки
+            {% translate "Продовжити покупки" %}
         </a>
 
         <a href="{% url 'orders:checkout' %}"
            class="btn btn-success">
-            Оформити замовлення
+            {% translate "Оформити замовлення" %}
         </a>
     </div>
 {% else %}
     <div class="alert alert-info">
-        Ваш кошик порожній.
+        {% translate "Ваш кошик порожній." %}
     </div>
 
     <a href="{% url 'catalog:book_list' %}"
        class="btn btn-primary">
-        Перейти до товарів
+        {% translate "Перейти до товарів" %}
     </a>
 {% endif %}
 {% endblock %}

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Сторінку не знайдено — 404{% endblock %}
+{% block title %}{% translate "Сторінку не знайдено" %} — 404{% endblock %}
 
 {% block content %}
 <div class="container py-5 text-center">
@@ -8,15 +9,14 @@
         <div class="card-body p-5">
             <h1 class="display-1 fw-bold text-primary">404</h1>
 
-            <h2 class="h3 mb-3">Сторінку не знайдено</h2>
+            <h2 class="h3 mb-3">{% translate "Сторінку не знайдено" %}</h2>
 
             <p class="text-muted mb-4">
-                На жаль, сторінка, яку ви шукаєте, не існує
-                або була переміщена.
+                {% translate "На жаль, сторінка, яку ви шукаєте, не існує або була переміщена." %}
             </p>
 
             <a href="{% url 'catalog:book_list' %}" class="btn btn-primary">
-                Повернутися до каталогу
+                {% translate "Повернутися до каталогу" %}
             </a>
         </div>
     </div>

@@ -1,50 +1,51 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Замовлення оформлено{% endblock %}
+{% block title %}{% translate "Замовлення оформлено" %}{% endblock %}
 
 {% block content %}
 <div class="my-4">
     <div class="alert alert-success">
-        <h1 class="h3">Дякуємо за замовлення!</h1>
+        <h1 class="h3">{% translate "Дякуємо за замовлення!" %}</h1>
         <p class="mb-0">
-            Ваше замовлення успішно оформлено.
+            {% translate "Ваше замовлення успішно оформлено." %}
         </p>
     </div>
 
     <div class="card mb-4">
         <div class="card-header">
-            Інформація про замовлення
+            {% translate "Інформація про замовлення" %}
         </div>
 
         <div class="card-body">
             <p>
-                <strong>Номер замовлення:</strong>
+                <strong>{% translate "Номер замовлення" %}:</strong>
                 {{ order.order_number }}
             </p>
 
             <p>
-                <strong>Покупець:</strong>
+                <strong>{% translate "Покупець" %}:</strong>
                 {{ order.customer_name }}
             </p>
 
             <p>
-                <strong>Статус:</strong>
+                <strong>{% translate "Статус" %}:</strong>
                 {{ order.get_status_display }}
             </p>
 
             <p>
-                <strong>Спосіб доставки:</strong>
+                <strong>{% translate "Спосіб доставки" %}:</strong>
                 {{ order.get_delivery_method_display }}
             </p>
 
             <p>
-                <strong>Спосіб оплати:</strong>
+                <strong>{% translate "Спосіб оплати" %}:</strong>
                 {{ order.get_payment_method_display }}
             </p>
 
             <hr>
 
-            <h2 class="h5">Товари в замовленні</h2>
+            <h2 class="h5">{% translate "Товари в замовленні" %}</h2>
 
             <ul class="list-group mb-3">
                 {% for item in order.items.all %}
@@ -52,25 +53,25 @@
                         <span>
                             {{ item.product.title }} × {{ item.quantity }}
                         </span>
-                        <span>{{ item.line_total }} грн.</span>
+                        <span>{{ item.line_total }} {% translate "грн." %}</span>
                     </li>
                 {% endfor %}
             </ul>
 
             <p>
-                <strong>Кількість товарів:</strong>
+                <strong>{% translate "Кількість товарів" %}:</strong>
                 {{ order.total_quantity }}
             </p>
 
             <h3 class="h5">
-                Загальна сума: {{ order.total_amount }} грн.
+                {% translate "Загальна сума" %}: {{ order.total_amount }} {% translate "грн." %}
             </h3>
         </div>
     </div>
 
     <a href="{% url 'catalog:book_list' %}"
        class="btn btn-primary">
-        Повернутися до каталогу
+        {% translate "Повернутися до каталогу" %}
     </a>
 </div>
 {% endblock %}

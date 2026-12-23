@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Оформлення замовлення{% endblock %}
+{% block title %}{% translate "Оформлення замовлення" %}{% endblock %}
 
 {% block content %}
-<h1 class="my-4">Оформлення замовлення</h1>
+<h1 class="my-4">{% translate "Оформлення замовлення" %}</h1>
 
 <form method="post" class="card">
     {% csrf_token %}
@@ -35,12 +36,12 @@
         {% endfor %}
 
         <button type="submit" class="btn btn-success">
-            Підтвердити замовлення
+            {% translate "Підтвердити замовлення" %}
         </button>
 
         <a href="{% url 'orders:cart' %}"
            class="btn btn-outline-secondary">
-            Повернутися до кошика
+            {% translate "Повернутися до кошика" %}
         </a>
     </div>
 </form>

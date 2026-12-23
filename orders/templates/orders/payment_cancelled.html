@@ -1,15 +1,18 @@
 {% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Оплату скасовано" %}{% endblock %}
 
 {% block content %}
 <div class="container mt-5">
-    <h2>Оплату скасовано</h2>
+    <h2>{% translate "Оплату скасовано" %}</h2>
 
     <p>
-        Платіж не було завершено. Ваше замовлення збережене, але очікує оплати.
+        {% translate "Платіж не було завершено. Ваше замовлення збережене, але очікує оплати." %}
     </p>
 
     <a href="{% url 'orders:my_orders' %}" class="btn btn-primary">
-        Мої замовлення
+        {% translate "Мої замовлення" %}
     </a>
 </div>
 {% endblock %}

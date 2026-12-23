@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}{{ category.name }}{% endblock %}
 
@@ -7,7 +8,7 @@
     <h1 class="mb-4">{{ category.name }}</h1>
 
     <p>
-        <a href="{% url 'catalog:home' %}">Усі категорії</a>
+        <a href="{% url 'catalog:home' %}">{% translate "Усі категорії" %}</a>
     </p>
 
     {% if books %}
@@ -15,10 +16,10 @@
             <table class="table table-striped align-middle">
                 <thead>
                     <tr>
-                        <th>Назва</th>
-                        <th>Автор</th>
-                        <th>Ціна</th>
-                        <th>Залишок</th>
+                        <th>{% translate "Назва" %}</th>
+                        <th>{% translate "Автор" %}</th>
+                        <th>{% translate "Ціна" %}</th>
+                        <th>{% translate "Залишок" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -42,7 +43,7 @@
             </table>
         </div>
     {% else %}
-        <p>У цій категорії поки немає книг.</p>
+        <p>{% translate "У цій категорії поки немає книг." %}</p>
     {% endif %}
 </div>
 {% endblock %}

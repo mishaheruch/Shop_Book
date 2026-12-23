@@ -1,24 +1,25 @@
 {% extends "base.html" %}
-{% block title %}Книжковий магазин{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Книжковий магазин" %}{% endblock %}
 
 {% block content %}
 <div class="d-flex justify-content-between align-items-center my-4">
     <h1 class="mb-0">
         {% if author_query %}
-            Книги автора: {{ author_query }}
+            {% blocktranslate %}Книги автора: {{ author_query }}{% endblocktranslate %}
         {% else %}
-            Книжковий магазин
+            {% translate "Книжковий магазин" %}
         {% endif %}
     </h1>
     {% if perms.catalog.add_book %}
-    <a href="{% url 'catalog:book_create' %}" class="btn btn-primary">Додати книгу</a>
+    <a href="{% url 'catalog:book_create' %}" class="btn btn-primary">{% translate "Додати книгу" %}</a>
     {% endif %}
 </div>
 
 {% if books %}
 <div class="table-responsive">
     <table class="table table-striped align-middle">
-        <thead><tr><th>Назва</th><th>Автор</th><th>Ціна</th><th>Залишок</th><th></th></tr></thead>
+        <thead><tr><th>{% translate "Назва" %}</th><th>{% translate "Автор" %}</th><th>{% translate "Ціна" %}</th><th>{% translate "Залишок" %}</th><th></th></tr></thead>
         <tbody>
         {% for book in books %}
             <tr>
@@ -32,10 +33,10 @@
                 <td>{{ book.stock }}</td>
                 <td class="text-end text-nowrap">
                     {% if perms.catalog.change_book %}
-                    <a href="{% url 'catalog:book_update' book.pk %}" class="btn btn-outline-success btn-sm">Редагувати</a>
+                    <a href="{% url 'catalog:book_update' book.pk %}" class="btn btn-outline-success btn-sm">{% translate "Редагувати" %}</a>
                     {% endif %}
                     {% if perms.catalog.delete_book %}
-                    <a href="{% url 'catalog:book_delete' book.pk %}" class="btn btn-outline-danger btn-sm">Видалити</a>
+                    <a href="{% url 'catalog:book_delete' book.pk %}" class="btn btn-outline-danger btn-sm">{% translate "Видалити" %}</a>
                     {% endif %}
                 </td>
             </tr>
@@ -45,19 +46,19 @@
 </div>
 
 {% if is_paginated %}
-<nav aria-label="Сторінки каталогу">
+<nav aria-label="{% translate 'Сторінки каталогу' %}">
     <ul class="pagination">
         {% if page_obj.has_previous %}
-            <li class="page-item"><a class="page-link" href="?q={{ search_query|urlencode }}&author={{ author_query|urlencode }}&page={{ page_obj.previous_page_number }}">Назад</a></li>
-        {% else %}<li class="page-item disabled"><span class="page-link">Назад</span></li>{% endif %}
-        <li class="page-item active"><span class="page-link">{{ page_obj.number }} з {{ page_obj.paginator.num_pages }}</span></li>
+            <li class="page-item"><a class="page-link" href="?q={{ search_query|urlencode }}&author={{ author_query|urlencode }}&page={{ page_obj.previous_page_number }}">{% translate "Назад" %}</a></li>
+        {% else %}<li class="page-item disabled"><span class="page-link">{% translate "Назад" %}</span></li>{% endif %}
+        <li class="page-item active"><span class="page-link">{% blocktranslate with number=page_obj.number total=page_obj.paginator.num_pages %}{{ number }} з {{ total }}{% endblocktranslate %}</span></li>
         {% if page_obj.has_next %}
-            <li class="page-item"><a class="page-link" href="?q={{ search_query|urlencode }}&author={{ author_query|urlencode }}&page={{ page_obj.next_page_number }}">Далі</a></li>
-        {% else %}<li class="page-item disabled"><span class="page-link">Далі</span></li>{% endif %}
+            <li class="page-item"><a class="page-link" href="?q={{ search_query|urlencode }}&author={{ author_query|urlencode }}&page={{ page_obj.next_page_number }}">{% translate "Далі" %}</a></li>
+        {% else %}<li class="page-item disabled"><span class="page-link">{% translate "Далі" %}</span></li>{% endif %}
     </ul>
 </nav>
 {% endif %}
 {% else %}
-<p>Книг не знайдено.</p>
+<p>{% translate "Книг не знайдено." %}</p>
 {% endif %}
 {% endblock %}

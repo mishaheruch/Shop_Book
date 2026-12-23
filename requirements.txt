@@ -9,3 +9,7 @@ psycopg-binary==3.3.9
 python-dotenv==1.2.4
 sqlparse==0.6.0
 stripe==17.1.0
+factory-boy==3.3.3
+pytest==9.2.0
+pytest-cov==7.1.0
+pytest-django==4.14.0

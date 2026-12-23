@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Вхід{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Увійти" %}{% endblock %}
 
 {% block content %}
 <div class="container py-4" style="max-width: 520px;">
-    <h1 class="mb-4">Вхід</h1>
+    <h1 class="mb-4">{% translate "Увійти" %}</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-        <button class="btn btn-primary" type="submit">Увійти</button>
+        <button class="btn btn-primary" type="submit">{% translate "Увійти" %}</button>
     </form>
-    <p class="mt-3">Ще немає облікового запису? <a href="{% url 'accounts:register' %}">Зареєструватися</a></p>
+    <p class="mt-3">{% translate "Ще немає облікового запису?" %} <a href="{% url 'accounts:register' %}">{% translate "Реєстрація" %}</a></p>
 </div>
 {% endblock %}

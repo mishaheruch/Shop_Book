@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from catalog.models import Book
 
@@ -8,12 +9,12 @@ class BookForm(forms.ModelForm):
         model = Book
         fields = ("title", "author", "category", "price", "description", "stock")
         labels = {
-            "title": "Назва книги",
-            "author": "Автор",
-            "category": "Категорія",
-            "price": "Ціна",
-            "description": "Опис",
-            "stock": "Кількість на складі",
+            "title": _("Назва книги"),
+            "author": _("Автор"),
+            "category": _("Категорія"),
+            "price": _("Ціна"),
+            "description": _("Опис"),
+            "stock": _("Кількість на складі"),
         }
         widgets = {
             "title": forms.TextInput(attrs={"class": "form-control"}),

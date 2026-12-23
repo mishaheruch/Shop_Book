@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Помилка сервера — 500{% endblock %}
+{% block title %}{% translate "Помилка сервера" %} — 500{% endblock %}
 
 {% block content %}
 <div class="container py-5 text-center">
@@ -8,15 +9,14 @@
         <div class="card-body p-5">
             <h1 class="display-1 fw-bold text-danger">500</h1>
 
-            <h2 class="h3 mb-3">Внутрішня помилка сервера</h2>
+            <h2 class="h3 mb-3">{% translate "Внутрішня помилка сервера" %}</h2>
 
             <p class="text-muted mb-4">
-                На сервері сталася непередбачена помилка.
-                Будь ласка, спробуйте повторити дію пізніше.
+                {% translate "На сервері сталася непередбачена помилка. Будь ласка, спробуйте повторити дію пізніше." %}
             </p>
 
             <a href="{% url 'catalog:book_list' %}" class="btn btn-primary">
-                Повернутися до каталогу
+                {% translate "Повернутися до каталогу" %}
             </a>
         </div>
     </div>

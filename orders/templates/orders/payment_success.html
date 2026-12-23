@@ -1,17 +1,20 @@
 {% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Оплата" %}{% endblock %}
 
 {% block content %}
 <div class="container mt-5">
     {% if payment_confirmed %}
-        <h2>Дякуємо за оплату!</h2>
-        <p>Оплату підтверджено. Дякуємо за замовлення.</p>
+        <h2>{% translate "Дякуємо за оплату!" %}</h2>
+        <p>{% translate "Оплату підтверджено. Дякуємо за замовлення." %}</p>
     {% else %}
-        <h2>Платіж обробляється</h2>
-        <p>Щойно Stripe підтвердить оплату, статус замовлення оновиться.</p>
+        <h2>{% translate "Платіж обробляється" %}</h2>
+        <p>{% translate "Щойно Stripe підтвердить оплату, статус замовлення оновиться." %}</p>
     {% endif %}
 
     <a href="{% url 'orders:my_orders' %}" class="btn btn-primary">
-        Мої замовлення
+        {% translate "Мої замовлення" %}
     </a>
 </div>
 {% endblock %}
