@@ -5,6 +5,7 @@ from django.core.mail import send_mail
 from django.db import transaction
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from django.utils.translation import gettext as _
 
 from .models import Order
 
@@ -46,25 +47,34 @@ def send_order_email(order_id):
         return
 
     product_lines = [
-        f"- {item.product.title}: {item.quantity} шт. × "
-        f"{item.unit_price:.2f} грн"
+        _("- %(title)s: %(quantity)s шт. × %(price).2f грн") % {
+            "title": item.product.title,
+            "quantity": item.quantity,
+            "price": item.unit_price,
+        }
         for item in order.items.all()
     ]
-    products_text = "\n".join(product_lines) or "(товарів немає)"
-    message = (
-        f"Вітаємо, {order.customer_name}!\n\n"
+    products_text = "\n".join(product_lines) or _("(товарів немає)")
+    message = _(
+        "Вітаємо, %(name)s!\n\n"
         "Дякуємо за ваше замовлення.\n"
-        f"Номер замовлення: {order.order_number}\n"
-        f"Товари:\n{products_text}\n\n"
-        f"Кількість товарів: {order.total_quantity}\n"
-        f"Сума замовлення: {order.total_amount:.2f} грн\n\n"
+        "Номер замовлення: %(number)s\n"
+        "Товари:\n%(items)s\n\n"
+        "Кількість товарів: %(quantity)s\n"
+        "Сума замовлення: %(amount).2f грн\n\n"
         "Ми зв'яжемося з вами для підтвердження замовлення.\n\n"
         "Дякуємо за покупку!"
-    )
+    ) % {
+        "name": order.customer_name,
+        "number": order.order_number,
+        "items": products_text,
+        "quantity": order.total_quantity,
+        "amount": order.total_amount,
+    }
 
     try:
         send_mail(
-            subject=f"Ваше замовлення №{order.order_number}",
+            subject=_("Ваше замовлення №%(number)s") % {"number": order.order_number},
             message=message,
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[order.customer_email],

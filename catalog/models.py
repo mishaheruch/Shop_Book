@@ -1,27 +1,27 @@
-from xml.dom import ValidationErr
-
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 
 class Book(models.Model):
-    title = models.CharField(max_length=100)
-    author = models.CharField(max_length=50, verbose_name="author")
-    price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="price")
-    description = models.TextField()
-    stock = models.PositiveIntegerField()
+    title = models.CharField(_("назва"), max_length=100)
+    author = models.CharField(_("автор"), max_length=50)
+    price = models.DecimalField(_("ціна"), max_digits=10, decimal_places=2)
+    description = models.TextField(_("опис"))
+    stock = models.PositiveIntegerField(_("залишок"))
     category = models.ForeignKey(
         "Category",
         on_delete=models.PROTECT,
         related_name="books",
         null=True,
         blank=True,
+        verbose_name=_("категорія"),
     )
 
-
     class Meta:
-        verbose_name = "книга"
-        verbose_name_plural = "книги"
+        verbose_name = _("книга")
+        verbose_name_plural = _("книги")
         ordering = ["title"]
 
     def __str__(self):
@@ -31,13 +31,17 @@ class Book(models.Model):
         return reverse("catalog:book_detail", kwargs={"pk": self.pk})
 
     def clean(self):
-        if self.price <= 0:
-            return ValidationErr('Ціна має бути більша за 0')
+        if self.price is not None and self.price <= 0:
+            raise ValidationError({"price": _("Ціна має бути більша за 0.")})
 
 
 class Category(models.Model):
-    name = models.CharField(max_length=50)
-    slug = models.SlugField(max_length=50, unique=True)
+    name = models.CharField(_("назва категорії"), max_length=50)
+    slug = models.SlugField(_("slug"), max_length=50, unique=True)
+
+    class Meta:
+        verbose_name = _("категорія")
+        verbose_name_plural = _("категорії")
 
     def __str__(self):
         return self.name

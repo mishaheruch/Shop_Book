@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Реєстрація{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Реєстрація" %}{% endblock %}
 
 {% block content %}
 <div class="container py-4" style="max-width: 520px;">
-    <h1 class="mb-4">Реєстрація</h1>
+    <h1 class="mb-4">{% translate "Реєстрація" %}</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button class="btn btn-primary" type="submit">Створити обліковий запис</button>
+        <button class="btn btn-primary" type="submit">{% translate "Створити обліковий запис" %}</button>
     </form>
-    <p class="mt-3">Вже зареєстровані? <a href="{% url 'accounts:login' %}">Увійти</a></p>
+    <p class="mt-3">{% translate "Вже зареєстровані?" %} <a href="{% url 'accounts:login' %}">{% translate "Увійти" %}</a></p>
 </div>
 {% endblock %}

@@ -16,7 +16,7 @@ urlpatterns = [
     path("checkout/", checkout, name="checkout"),
     path("success/<int:order_id>/", order_success, name="order_success",),
     path("my-orders/", my_orders, name="my_orders"),
-    path("stripe/webhook/", views.stripe_webhook, name="stripe_webhook"),
     path("payment/success/", payment_success, name="payment_success"),
     path("payment/cancelled/", payment_cancelled, name="payment_cancelled"),
+    path("api/<int:order_id>/status/", views.order_status_api, name="api_order_status"),
 ]

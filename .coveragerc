@@ -1,0 +1,18 @@
+[run]
+source =
+    accounts
+    catalog
+    orders
+    django_projecrs
+omit =
+    */migrations/*
+    */tests.py
+    tests/*
+    django_projecrs/settings_test.py
+    django_projecrs/local_settings.py
+    django_projecrs/asgi.py
+    django_projecrs/wsgi.py
+
+[report]
+show_missing = True
+skip_covered = False

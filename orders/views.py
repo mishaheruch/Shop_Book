@@ -6,9 +6,10 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.http import HttpResponse, HttpResponseBadRequest
+from django.http import HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
@@ -26,6 +27,7 @@ logger = logging.getLogger(__name__)
 __all__ = (
     "cart_detail", "cart_add", "cart_update", "checkout", "order_success",
     "my_orders", "payment_success", "payment_cancelled", "stripe_webhook",
+    "order_status_api",
 )
 
 
@@ -62,12 +64,12 @@ def cart_add(request, product_id):
         quantity = 1
 
     if quantity < 1:
-        messages.error(request, "Кількість має бути більшою за нуль.")
+        messages.error(request, _("Кількість має бути більшою за нуль."))
         return redirect("catalog:book_detail", pk=product.pk)
 
     cart.add(product, quantity)
 
-    messages.success(request, "Товар додано до кошика.")
+    messages.success(request, _("Товар додано до кошика."))
     return redirect("orders:cart")
 
 
@@ -102,7 +104,7 @@ def checkout(request):
     cart = cart_session.cart
 
     if not cart:
-        messages.warning(request, "Кошик порожній.")
+        messages.warning(request, _("Кошик порожній."))
         return redirect("orders:cart")
 
     if request.method == "POST":
@@ -122,8 +124,7 @@ def checkout(request):
                     if set(cart.keys()) != set(products_by_id.keys()):
                         form.add_error(
                             None,
-                            "Деякі товари більше недоступні. "
-                            "Перевірте кошик.",
+                            _("Деякі товари більше недоступні. Перевірте кошик."),
                         )
                         raise ValueError("Недоступні товари")
 
@@ -133,8 +134,7 @@ def checkout(request):
                         if quantity < 1 or quantity > product.stock:
                             form.add_error(
                                 None,
-                                "Некоректна кількість товару або недостатній запас. "
-                                "Перевірте кошик.",
+                                _("Некоректна кількість товару або недостатній запас. Перевірте кошик."),
                             )
                             raise ValueError(
                                 "Некоректна кількість товару"
@@ -172,8 +172,8 @@ def checkout(request):
                         )
                         form.add_error(
                             None,
-                            "Замовлення збережене, але платіжну сесію не створено. "
-                            "Спробуйте ще раз або зверніться до магазину.",
+                            _("Замовлення збережене, але платіжну сесію не створено. "
+                              "Спробуйте ще раз або зверніться до магазину."),
                         )
                         return render(
                             request, "orders/checkout.html", {"form": form},
@@ -385,7 +385,7 @@ def stripe_webhook(request):
                 return HttpResponse(status=400)
 
             # Не відмічаємо невалідну подію як оброблену.
-            _, created = StripeWebhookEvent.objects.get_or_create(
+            _event, created = StripeWebhookEvent.objects.get_or_create(
                 event_id=event_id,
                 defaults={"event_type": event_type},
             )
@@ -420,3 +420,23 @@ def stripe_webhook(request):
     return HttpResponse(status=200)
 
 
+async def order_status_api(request, order_id):
+    user = await request.auser()
+    if not user.is_authenticated:
+        return JsonResponse({"error": _("Потрібна авторизація.")}, status=401)
+
+    try:
+        order = await Order.objects.aget(pk=order_id, user=user)
+    except Order.DoesNotExist:
+        return JsonResponse({"error": _("Замовлення не знайдено.")}, status=404)
+
+    items_count = await order.items.acount()
+    return JsonResponse({
+        "order_number": str(order.order_number),
+        "status": order.status,
+        "status_display": str(order.get_status_display()),
+        "payment_status": order.payment_status,
+        "payment_status_display": str(order.get_payment_status_display()),
+        "total_amount": str(order.total_amount),
+        "items_count": items_count,
+    })

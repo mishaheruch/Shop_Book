@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Мої замовлення" %}{% endblock %}
+
+{% block content %}
+<h1 class="my-4">{% translate "Мої замовлення" %}</h1>
+
+{% if orders %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>{% translate "Номер замовлення" %}</th>
+                    <th>{% translate "Дата" %}</th>
+                    <th>{% translate "Товари" %}</th>
+                    <th>{% translate "Сума" %}</th>
+                    <th>{% translate "Статус" %}</th>
+                    <th>{% translate "Оплата" %}</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.order_number }}</td>
+
+                        <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+
+                        <td>
+                            <ul class="mb-0 ps-3">
+                                {% for item in order.items.all %}
+                                    <li>
+                                        {{ item.product.title }}
+                                        × {{ item.quantity }}
+                                    </li>
+                                {% empty %}
+                                    <li>{% translate "Товарів немає" %}</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+
+                        <td>{{ order.total_amount }} {% translate "грн." %}</td>
+
+                        <td>
+                            <span class="badge bg-secondary">
+                                {{ order.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ order.get_payment_status_display }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        {% translate "Ви ще не маєте оформлених замовлень." %}
+    </div>
+{% endif %}
+
+<a href="{% url 'catalog:book_list' %}"
+   class="btn btn-primary">
+    {% translate "Перейти до каталогу" %}
+</a>
+{% endblock %}

@@ -10,7 +10,7 @@ WORKDIR /app
 
 # Встановлюємо системні залежності
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    gcc \
+    gcc gettext \
     && rm -rf /var/lib/apt/lists/*
 
 # Спочатку копіюємо залежності для кешування Docker layer
